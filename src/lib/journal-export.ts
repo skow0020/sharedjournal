@@ -33,8 +33,34 @@ function getFileExtensionFromStorageKey(storageKey: string): string {
 }
 
 async function streamToUint8Array(stream: ReadableStream<Uint8Array>): Promise<Uint8Array> {
-  const arrayBuffer = await new Response(stream).arrayBuffer()
-  return new Uint8Array(arrayBuffer)
+  const reader = stream.getReader()
+  const chunks: Uint8Array[] = []
+  let totalLength = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+
+      if (done) {
+        break
+      }
+
+      chunks.push(value)
+      totalLength += value.byteLength
+    }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const bytes = new Uint8Array(totalLength)
+  let offset = 0
+
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return bytes
 }
 
 export async function createOwnerJournalsExportZipAndUpload(
@@ -54,7 +80,7 @@ export async function createOwnerJournalsExportZipAndUpload(
     photoId: string
     storageKey: string
     photoPath: string
-    promise: Promise<unknown>
+    promise: Promise<Uint8Array | null>
   }
 
   const photoFetchTasks: PhotoFetchTask[] = []
@@ -75,7 +101,19 @@ export async function createOwnerJournalsExportZipAndUpload(
           photoPath,
           promise: limit(async () => {
             try {
-              return await get(photo.storageKey, { access: 'private' })
+              const blobResult = await get(photo.storageKey, { access: 'private' })
+
+              if (!blobResult || blobResult.statusCode !== 200 || !blobResult.stream) {
+                console.error('Unable to include export photo binary', {
+                  journalId: journal.id,
+                  entryId: entry.id,
+                  photoId: photo.id,
+                  storageKey: photo.storageKey,
+                })
+                return null
+              }
+
+              return await streamToUint8Array(blobResult.stream)
             } catch (error) {
               console.error('Unable to include export photo binary', {
                 journalId: journal.id,
@@ -97,26 +135,12 @@ export async function createOwnerJournalsExportZipAndUpload(
 
   for (let i = 0; i < photoFetchTasks.length; i++) {
     const task = photoFetchTasks[i]
-    const blobResult = photoResults[i] as unknown
+    const binary = photoResults[i]
 
-    if (
-      !blobResult ||
-      typeof blobResult !== 'object' ||
-      (blobResult as Record<string, unknown>).statusCode !== 200 ||
-      !(blobResult as Record<string, unknown>).stream
-    ) {
-      console.error('Unable to include export photo binary', {
-        journalId: task.journalId,
-        entryId: task.entryId,
-        photoId: task.photoId,
-        storageKey: task.storageKey,
-      })
+    if (!binary) {
       continue
     }
 
-    const binary = await streamToUint8Array(
-      (blobResult as Record<string, unknown>).stream as ReadableStream<Uint8Array>,
-    )
     zip.file(task.photoPath, binary)
   }
 
