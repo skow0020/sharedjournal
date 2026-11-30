@@ -258,6 +258,86 @@ describe('createOwnerJournalsExportZipAndUpload', () => {
     consoleErrorSpy.mockRestore()
   })
 
+  it('skips photos whose streams cannot be read without failing the export', async () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const payload: OwnerJournalExportPayload = {
+      version: '1',
+      generatedAt: '2026-06-22T12:00:00.000Z',
+      ownerUserId: 'owner-1',
+      ownerEmail: 'owner@example.com',
+      journals: [
+        {
+          id: 'journal-1',
+          title: 'Test Journal',
+          description: null,
+          createdAt: '2026-06-01T00:00:00.000Z',
+          updatedAt: '2026-06-22T00:00:00.000Z',
+          collaborators: [],
+          entries: [
+            {
+              id: 'entry-1',
+              title: 'Test Entry',
+              content: 'Content',
+              entryDate: '2026-06-10',
+              createdAt: '2026-06-10T10:00:00.000Z',
+              author: {
+                userId: 'owner-1',
+                displayName: 'Owner',
+              },
+              photos: [
+                {
+                  id: 'photo-unreadable',
+                  entryId: 'entry-1',
+                  mimeType: 'image/jpeg',
+                  width: 100,
+                  height: 100,
+                  position: 0,
+                  createdAt: '2026-06-10T10:01:00.000Z',
+                  storageKey: 'entries/owner-1/entry-1/unreadable.jpg',
+                },
+              ],
+              reflections: [],
+            },
+          ],
+        },
+      ],
+    }
+    const unreadableStream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.error(new TypeError('Response body object should not be disturbed or locked'))
+      },
+    })
+
+    getBlobMock.mockResolvedValue({
+      statusCode: 200,
+      stream: unreadableStream,
+    })
+    putBlobMock.mockResolvedValue({
+      pathname: 'exports/users/owner-1/test.zip',
+      url: 'https://blob.example.com/exports/users/owner-1/test.zip',
+    })
+
+    await expect(
+      createOwnerJournalsExportZipAndUpload({
+        ownerUserId: 'owner-1',
+        payload,
+      }),
+    ).resolves.toMatchObject({
+      storageKey: 'exports/users/owner-1/test.zip',
+    })
+
+    expect(consoleErrorSpy).toHaveBeenCalledWith(
+      'Unable to include export photo binary',
+      expect.objectContaining({
+        storageKey: 'entries/owner-1/entry-1/unreadable.jpg',
+        error: 'Response body object should not be disturbed or locked',
+      }),
+    )
+    expect(putBlobMock).toHaveBeenCalledOnce()
+
+    consoleErrorSpy.mockRestore()
+  })
+
   it('limits concurrent photo fetches until each blob stream is consumed', async () => {
     const photoCount = 6
     const streamControllers: ReadableStreamDefaultController<Uint8Array>[] = []

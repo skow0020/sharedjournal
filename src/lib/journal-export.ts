@@ -33,8 +33,34 @@ function getFileExtensionFromStorageKey(storageKey: string): string {
 }
 
 async function streamToUint8Array(stream: ReadableStream<Uint8Array>): Promise<Uint8Array> {
-  const arrayBuffer = await new Response(stream).arrayBuffer()
-  return new Uint8Array(arrayBuffer)
+  const reader = stream.getReader()
+  const chunks: Uint8Array[] = []
+  let totalLength = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+
+      if (done) {
+        break
+      }
+
+      chunks.push(value)
+      totalLength += value.byteLength
+    }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const bytes = new Uint8Array(totalLength)
+  let offset = 0
+
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return bytes
 }
 
 export async function createOwnerJournalsExportZipAndUpload(
@@ -74,10 +100,20 @@ export async function createOwnerJournalsExportZipAndUpload(
           storageKey: photo.storageKey,
           photoPath,
           promise: limit(async () => {
-            let blobResult
-
             try {
-              blobResult = await get(photo.storageKey, { access: 'private' })
+              const blobResult = await get(photo.storageKey, { access: 'private' })
+
+              if (!blobResult || blobResult.statusCode !== 200 || !blobResult.stream) {
+                console.error('Unable to include export photo binary', {
+                  journalId: journal.id,
+                  entryId: entry.id,
+                  photoId: photo.id,
+                  storageKey: photo.storageKey,
+                })
+                return null
+              }
+
+              return await streamToUint8Array(blobResult.stream)
             } catch (error) {
               console.error('Unable to include export photo binary', {
                 journalId: journal.id,
@@ -88,18 +124,6 @@ export async function createOwnerJournalsExportZipAndUpload(
               })
               return null
             }
-
-            if (!blobResult || blobResult.statusCode !== 200 || !blobResult.stream) {
-              console.error('Unable to include export photo binary', {
-                journalId: journal.id,
-                entryId: entry.id,
-                photoId: photo.id,
-                storageKey: photo.storageKey,
-              })
-              return null
-            }
-
-            return streamToUint8Array(blobResult.stream)
           }),
         })
       }
