@@ -54,7 +54,7 @@ export async function createOwnerJournalsExportZipAndUpload(
     photoId: string
     storageKey: string
     photoPath: string
-    promise: Promise<unknown>
+    promise: Promise<Uint8Array | null>
   }
 
   const photoFetchTasks: PhotoFetchTask[] = []
@@ -74,8 +74,10 @@ export async function createOwnerJournalsExportZipAndUpload(
           storageKey: photo.storageKey,
           photoPath,
           promise: limit(async () => {
+            let blobResult
+
             try {
-              return await get(photo.storageKey, { access: 'private' })
+              blobResult = await get(photo.storageKey, { access: 'private' })
             } catch (error) {
               console.error('Unable to include export photo binary', {
                 journalId: journal.id,
@@ -86,6 +88,18 @@ export async function createOwnerJournalsExportZipAndUpload(
               })
               return null
             }
+
+            if (!blobResult || blobResult.statusCode !== 200 || !blobResult.stream) {
+              console.error('Unable to include export photo binary', {
+                journalId: journal.id,
+                entryId: entry.id,
+                photoId: photo.id,
+                storageKey: photo.storageKey,
+              })
+              return null
+            }
+
+            return streamToUint8Array(blobResult.stream)
           }),
         })
       }
@@ -97,26 +111,12 @@ export async function createOwnerJournalsExportZipAndUpload(
 
   for (let i = 0; i < photoFetchTasks.length; i++) {
     const task = photoFetchTasks[i]
-    const blobResult = photoResults[i] as unknown
+    const binary = photoResults[i]
 
-    if (
-      !blobResult ||
-      typeof blobResult !== 'object' ||
-      (blobResult as Record<string, unknown>).statusCode !== 200 ||
-      !(blobResult as Record<string, unknown>).stream
-    ) {
-      console.error('Unable to include export photo binary', {
-        journalId: task.journalId,
-        entryId: task.entryId,
-        photoId: task.photoId,
-        storageKey: task.storageKey,
-      })
+    if (!binary) {
       continue
     }
 
-    const binary = await streamToUint8Array(
-      (blobResult as Record<string, unknown>).stream as ReadableStream<Uint8Array>,
-    )
     zip.file(task.photoPath, binary)
   }
 

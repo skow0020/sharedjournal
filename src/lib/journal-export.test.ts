@@ -258,6 +258,89 @@ describe('createOwnerJournalsExportZipAndUpload', () => {
     consoleErrorSpy.mockRestore()
   })
 
+  it('limits concurrent photo fetches until each blob stream is consumed', async () => {
+    const photoCount = 6
+    const streamControllers: ReadableStreamDefaultController<Uint8Array>[] = []
+    const payload: OwnerJournalExportPayload = {
+      version: '1',
+      generatedAt: '2026-06-22T12:00:00.000Z',
+      ownerUserId: 'owner-1',
+      ownerEmail: 'owner@example.com',
+      journals: [
+        {
+          id: 'journal-1',
+          title: 'Test Journal',
+          description: null,
+          createdAt: '2026-06-01T00:00:00.000Z',
+          updatedAt: '2026-06-22T00:00:00.000Z',
+          collaborators: [],
+          entries: [
+            {
+              id: 'entry-1',
+              title: 'Test Entry',
+              content: 'Content',
+              entryDate: '2026-06-10',
+              createdAt: '2026-06-10T10:00:00.000Z',
+              author: {
+                userId: 'owner-1',
+                displayName: 'Owner',
+              },
+              photos: Array.from({ length: photoCount }, (_, index) => ({
+                id: `photo-${index}`,
+                entryId: 'entry-1',
+                mimeType: 'image/jpeg',
+                width: 100,
+                height: 100,
+                position: index,
+                createdAt: '2026-06-10T10:01:00.000Z',
+                storageKey: `entries/owner-1/entry-1/photo-${index}.jpg`,
+              })),
+              reflections: [],
+            },
+          ],
+        },
+      ],
+    }
+
+    getBlobMock.mockImplementation(async () => ({
+      statusCode: 200,
+      stream: new ReadableStream<Uint8Array>({
+        start(controller) {
+          streamControllers.push(controller)
+        },
+      }),
+      blob: { contentType: 'image/jpeg' },
+    }))
+    putBlobMock.mockResolvedValue({
+      pathname: 'exports/users/owner-1/test.zip',
+      url: 'https://blob.example.com/exports/users/owner-1/test.zip',
+    })
+
+    const exportPromise = createOwnerJournalsExportZipAndUpload({
+      ownerUserId: 'owner-1',
+      payload,
+    })
+
+    try {
+      await vi.waitFor(() => {
+        expect(getBlobMock).toHaveBeenCalledTimes(5)
+        expect(streamControllers).toHaveLength(5)
+      })
+    } finally {
+      for (let index = 0; index < photoCount; index++) {
+        await vi.waitFor(() => {
+          expect(streamControllers.length).toBeGreaterThan(index)
+        })
+        streamControllers[index]!.enqueue(new Uint8Array([index]))
+        streamControllers[index]!.close()
+      }
+
+      await exportPromise
+    }
+
+    expect(getBlobMock).toHaveBeenCalledTimes(photoCount)
+  })
+
   it('sanitizes journal titles with special characters in photo paths', async () => {
     const payload: OwnerJournalExportPayload = {
       version: '1',
