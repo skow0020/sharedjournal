@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Update next behind Dependabot PR branch
+      - name: Update behind Dependabot PR branches
         env:
           GH_TOKEN: ${{ secrets.DEPENDABOT_AUTO_MERGE_TOKEN }}
           REPO: ${{ github.repository }}
