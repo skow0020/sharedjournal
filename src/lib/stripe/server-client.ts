@@ -1,7 +1,7 @@
 import Stripe from 'stripe'
 
 let stripeClient: Stripe | null = null
-const STRIPE_API_VERSION = '2026-10-28.endive'
+const STRIPE_API_VERSION = '2026-11-18.endive'
 
 function getStripeSecretKey(): string {
   const secretKey = process.env.STRIPE_SECRET_KEY
