@@ -10,9 +10,6 @@ on:
       - drizzle/**
       - vitest.integration.config.ts
       - src/test/setup.integration.ts
-  merge_group:
-    types:
-      - checks_requested
 
 jobs:
   integration:

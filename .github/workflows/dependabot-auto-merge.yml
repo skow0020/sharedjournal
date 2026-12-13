@@ -9,6 +9,11 @@ on:
       - reopened
       - synchronize
       - ready_for_review
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
@@ -48,3 +53,51 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.DEPENDABOT_AUTO_MERGE_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+
+  update-dependabot-branches:
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    concurrency:
+      group: dependabot-update-branches-${{ github.repository }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Update behind Dependabot PR branches
+        env:
+          GH_TOKEN: ${{ secrets.DEPENDABOT_AUTO_MERGE_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          pr_candidates=$(gh pr list \
+            --repo "$REPO" \
+            --base main \
+            --state open \
+            --json number,author,isDraft,mergeStateStatus \
+            --limit 100 \
+            --jq 'map(select((.author.login == "dependabot[bot]" or .author.login == "app/dependabot") and (.isDraft == false) and .mergeStateStatus == "BEHIND")) | .[] | [.number, .mergeStateStatus] | @tsv')
+
+          if [[ -z "$pr_candidates" ]]; then
+            echo "No open Dependabot PRs found."
+            exit 0
+          fi
+
+          updated=0
+
+          while IFS=$'\t' read -r pr_number merge_state; do
+            [[ -z "$pr_number" ]] && continue
+
+            echo "Trying Dependabot PR #${pr_number} (mergeStateStatus=${merge_state})"
+
+            if gh pr update-branch "$pr_number" --repo "$REPO"; then
+              echo "Updated Dependabot PR #${pr_number}."
+              updated=1
+              continue
+            fi
+
+            echo "Skipping #${pr_number} (not behind, conflicted, or cannot update automatically)."
+          done <<< "$pr_candidates"
+
+          if [[ "$updated" -eq 0 ]]; then
+            echo "No Dependabot PR branch could be updated."
+          fi
