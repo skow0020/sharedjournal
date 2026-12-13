@@ -17,16 +17,15 @@ permissions:
   contents: write
   pull-requests: write
 
-concurrency:
-  group: dependabot-auto-merge-main
-  cancel-in-progress: false
-
 jobs:
   auto-approve-and-enable-merge:
     if: >-
       github.event_name == 'pull_request_target' &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.draft == false
+    concurrency:
+      group: dependabot-auto-merge-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Fetch Dependabot metadata
@@ -55,6 +54,9 @@ jobs:
 
   update-dependabot-branches:
     if: github.event_name == 'push'
+    concurrency:
+      group: dependabot-update-branches-${{ github.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:
@@ -69,9 +71,9 @@ jobs:
             --repo "$REPO" \
             --base main \
             --state open \
-            --json number,author,isDraft,mergeStateStatus,updatedAt \
+            --json number,author,isDraft,mergeStateStatus \
             --limit 100 \
-            --jq 'map(select((.author.login == "dependabot[bot]" or .author.login == "app/dependabot") and (.isDraft == false))) | sort_by(.updatedAt) | .[] | [.number, (.mergeStateStatus // "UNKNOWN"), .updatedAt] | @tsv')
+            --jq 'map(select((.author.login == "dependabot[bot]" or .author.login == "app/dependabot") and (.isDraft == false) and .mergeStateStatus == "BEHIND")) | .[] | [.number, .mergeStateStatus] | @tsv')
 
           if [[ -z "$pr_candidates" ]]; then
             echo "No open Dependabot PRs found."
@@ -79,26 +81,16 @@ jobs:
           fi
 
           updated=0
-          cooldown_seconds=120
-          now_epoch=$(date -u +%s)
 
-          while IFS=$'\t' read -r pr_number merge_state updated_at; do
+          while IFS=$'\t' read -r pr_number merge_state; do
             [[ -z "$pr_number" ]] && continue
-
-            pr_updated_epoch=$(date -u -d "$updated_at" +%s 2>/dev/null || echo 0)
-            age_seconds=$((now_epoch - pr_updated_epoch))
-
-            if [[ "$pr_updated_epoch" -gt 0 && "$age_seconds" -lt "$cooldown_seconds" ]]; then
-              echo "Skipping #${pr_number} (updated ${age_seconds}s ago; waiting at least ${cooldown_seconds}s)."
-              continue
-            fi
 
             echo "Trying Dependabot PR #${pr_number} (mergeStateStatus=${merge_state})"
 
             if gh pr update-branch "$pr_number" --repo "$REPO"; then
               echo "Updated Dependabot PR #${pr_number}."
               updated=1
-              break
+              continue
             fi
 
             echo "Skipping #${pr_number} (not behind, conflicted, or cannot update automatically)."
