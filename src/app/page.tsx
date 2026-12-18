@@ -205,7 +205,7 @@ export default async function Home() {
               Your journals are just yours
             </h2>
             <p className="text-muted-foreground">
-              Journals hold personal memories. That's why we built SharedJournal with access control as a
+              Journals hold personal memories. That&apos;s why we built SharedJournal with access control as a
               core feature.
             </p>
           </div>
