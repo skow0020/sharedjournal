@@ -15,13 +15,13 @@ import { PageFlairBackdrop } from '@/components/page-flair-shell'
 import { LandingHeroCta } from '@/components/landing-hero-cta'
 
 export const metadata: Metadata = {
-  title: 'SharedJournal | Private Journaling for Couples & Families',
+  title: 'SharedJournal | Private Journal App for Couples & Families',
   description:
-    'SharedJournal is a private, secure journaling app for couples, families, and small groups. Write together, share memories, and stay connected. Invitation-only access with role-based permissions.',
+    'SharedJournal is a private, secure, shared journaling app for couples, families, and small groups. Write together, share memories, and stay connected.',
   openGraph: {
     title: 'SharedJournal | Private Journal App for Couples & Families',
     description:
-      'Write and share memories privately with the people you trust. Secure, invitation-only journaling platform.',
+      'Write and share memories, including photos, privately with the people you trust. Secure, collaborative journaling platform.',
     type: 'website',
     url: 'https://sharedjournal.com',
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: 'Is SharedJournal free to use?',
-    a: 'You can sign up and start journaling for free. Create an account and explore the app at no cost.',
+    a: 'Yes, SharedJournal is free. Create an account, start journaling, and explore the app at no cost.',
   },
   {
     q: 'Who can see my journals?',
@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How can I support SharedJournal?',
-    a: 'SharedJournal is built with care and runs on a small budget. You can support ongoing development and maintenance by buying me a coffee. Every contribution helps keep the app running and enables new features.',
+    a: 'SharedJournal is built with care and runs on a small budget. You can support ongoing development and maintenance by <a href="https://www.sharedjournal.app/buy-me-coffee" target="_blank">buying me a coffee</a>. Every contribution helps keep the app running and enables new features.',
   },
   {
     q: 'Is there a mobile app?',
@@ -89,7 +89,7 @@ export default async function Home() {
           </h1>
           <p className="mx-auto max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
             SharedJournal is a web app for individuals, couples, families, and small groups who want
-            to write, share memories, and stay connected — privately, on their own terms.
+            to write together, share memories, and stay connected — privately.
           </p>
           <LandingHeroCta />
         </div>
@@ -102,7 +102,7 @@ export default async function Home() {
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">
               How it works
             </h2>
-            <p className="text-muted-foreground">Personal or shared journaling in one workflow</p>
+            <p className="text-muted-foreground">Personal or shared journaling, all in one app</p>
           </div>
           <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -114,17 +114,17 @@ export default async function Home() {
               {
                 step: '2',
                 title: 'Write entries',
-                body: 'Add written entries whenever you like. Attach photos to capture moments alongside your words.',
+                body: 'Add written entries whenever you like. Attach photos to capture moments alongside your text.',
               },
               {
                 step: '3',
                 title: 'Invite trusted people',
-                body: 'Send an invitation link to people you trust. Only invited members can read or write in your shared journal.',
+                body: 'Send an invitation link to collaborators. Only invited members can read or write in your shared journal.',
               },
               {
                 step: '4',
                 title: 'Write together',
-                body: 'Everyone in the journal contributes to a shared timeline. See new entries as they appear.',
+                body: 'Everyone included in the journal can contribute at any time. See new entries as they appear.',
               },
             ].map(({ step, title, body }) => (
               <li key={step} className="flex flex-col gap-3">
@@ -146,10 +146,10 @@ export default async function Home() {
         <div className="mx-auto max-w-4xl space-y-10">
           <div className="text-center space-y-2">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">
-              Built for ongoing stories
+              Built for ongoing journaling
             </h2>
             <p className="text-muted-foreground">
-              Not one-off notes — a lasting record of shared life.
+              Keep a lasting record of your shared life.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -173,7 +173,7 @@ export default async function Home() {
               <CardHeader>
                 <CardTitle className="text-base">Photo support</CardTitle>
                 <CardDescription>
-                  Add multiple images to entries and review them in-place.
+                  Add multiple images to entries to keep treasured memories.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -202,11 +202,11 @@ export default async function Home() {
         <div className="mx-auto max-w-3xl space-y-8 text-center">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">
-              Your journals stay yours
+              Your journals are just yours
             </h2>
             <p className="text-muted-foreground">
-              Journals hold personal memories. We built SharedJournal with access control at the
-              core, not as an afterthought.
+              Journals hold personal memories. That's why we built SharedJournal with access control as a
+              core feature.
             </p>
           </div>
           <ul className="grid gap-4 text-left sm:grid-cols-2">
