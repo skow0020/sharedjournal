@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description:
     'SharedJournal is a private, secure journaling app for couples, families, and small groups. Write together, share memories, and stay connected. Invitation-only access with role-based permissions.',
   openGraph: {
-    title: 'SharedJournal | Private Journaling for Couples & Families',
+    title: 'SharedJournal | Private Journal App for Couples & Families',
     description:
       'Write and share memories privately with the people you trust. Secure, invitation-only journaling platform.',
     type: 'website',
