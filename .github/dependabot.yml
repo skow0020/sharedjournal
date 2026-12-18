@@ -13,6 +13,7 @@ updates:
       - dependency-name: 'eslint'
         versions:
           - '>=10'
+      - dependency-name: 'typescript'
     open-pull-requests-limit: 10
     groups:
       react-stack:
