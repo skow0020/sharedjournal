@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How can I support SharedJournal?',
-    a: 'SharedJournal is built with care and runs on a small budget. You can support ongoing development and maintenance by <a href="https://www.sharedjournal.app/buy-me-coffee" target="_blank">buying me a coffee</a>. Every contribution helps keep the app running and enables new features.',
+    a: 'SharedJournal is built with care and runs on a small budget. You can support ongoing development and maintenance by buying me a coffee. Every contribution helps keep the app running and enables new features.',
   },
   {
     q: 'Is there a mobile app?',
