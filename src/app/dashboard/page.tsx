@@ -13,9 +13,7 @@ import {
   submitFeatureRequestSurveyAction,
   dismissSupportModalAction,
 } from '@/app/dashboard/actions'
-import { CreateJournalModal } from '@/app/dashboard/create-journal-modal'
-import { ExportJournalsButton } from '@/app/dashboard/export-journals-button'
-import { FeatureRequestModal } from '@/app/dashboard/feature-request-modal'
+import { DashboardHeaderActions } from '@/app/dashboard/dashboard-header-actions'
 import { SupportModal } from '@/app/dashboard/support-modal'
 import { JournalCard } from '@/app/dashboard/journal-card'
 import { PendingInvitationRow } from '@/app/dashboard/pending-invitation-row'
@@ -116,20 +114,20 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         bottomOrbClassName="bottom-0 -left-32 h-96 w-96 bg-[#ffab92]/18"
       />
       <section className="space-y-4">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <h1 className="text-3xl font-semibold tracking-tight">Your Journals</h1>
-          <div className="flex items-center gap-2">
-            {shouldShowFeatureRequestPrompt ? (
-              <FeatureRequestModal
-                submitAction={submitFeatureRequestSurveyAction}
-                dismissAction={dismissFeatureRequestSurveyAction}
-              />
-            ) : null}
-            {isOwnerJournalExportEnabled ? (
-              <ExportJournalsButton action={generateOwnerExportAction} />
-            ) : null}
-            <CreateJournalModal action={createJournalAction} />
-          </div>
+          <DashboardHeaderActions
+            createAction={createJournalAction}
+            featureRequestActions={
+              shouldShowFeatureRequestPrompt
+                ? {
+                    submitAction: submitFeatureRequestSurveyAction,
+                    dismissAction: dismissFeatureRequestSurveyAction,
+                  }
+                : undefined
+            }
+            exportAction={isOwnerJournalExportEnabled ? generateOwnerExportAction : undefined}
+          />
         </div>
       </section>
 

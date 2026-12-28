@@ -152,6 +152,10 @@ describe('DashboardPage', () => {
     await renderDashboardPage()
 
     expect(screen.getByRole('heading', { name: 'Your Journals' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Your Journals' }).parentElement).toHaveClass(
+      'flex-col',
+      'sm:flex-row',
+    )
     expect(screen.getByText('No journals found')).toBeInTheDocument()
     expect(screen.getByText('You are not a member of any journals yet.')).toBeInTheDocument()
     expect(screen.getByTestId('feature-request-modal')).toBeInTheDocument()

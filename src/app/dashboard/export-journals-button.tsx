@@ -21,10 +21,20 @@ import {
 
 type ExportJournalsButtonProps = {
   action: (input: GenerateOwnerExportInput) => Promise<GenerateOwnerExportState>
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  showTrigger?: boolean
 }
 
-export function ExportJournalsButton({ action }: ExportJournalsButtonProps) {
-  const [open, setOpen] = useState(false)
+export function ExportJournalsButton({
+  action,
+  open: controlledOpen,
+  onOpenChange,
+  showTrigger = true,
+}: ExportJournalsButtonProps) {
+  const [internalOpen, setInternalOpen] = useState(false)
+  const open = controlledOpen ?? internalOpen
+  const setOpen = onOpenChange ?? setInternalOpen
   const [state, setState] = useState<GenerateOwnerExportState>({
     error: null,
     downloadUrl: null,
@@ -56,12 +66,14 @@ export function ExportJournalsButton({ action }: ExportJournalsButtonProps) {
         }
       }}
     >
-      <DialogTrigger asChild>
-        <Button type="button" variant="outline" size="sm">
-          <DownloadIcon className="size-4" aria-hidden />
-          Export journals
-        </Button>
-      </DialogTrigger>
+      {showTrigger ? (
+        <DialogTrigger asChild>
+          <Button type="button" variant="outline" size="sm">
+            <DownloadIcon className="size-4" aria-hidden />
+            Export journals
+          </Button>
+        </DialogTrigger>
+      ) : null}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Export your journals</DialogTitle>
