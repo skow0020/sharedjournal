@@ -76,7 +76,7 @@ export default async function Home() {
       <section className="relative overflow-hidden px-6 py-20 sm:py-28">
         <div className="relative mx-auto max-w-3xl space-y-6 text-center">
           <div className="sticker">Private and collaborative journaling</div>
-          <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
             Write together.
             <br className="hidden sm:block" />{' '}
             <span className="sketch-underline">Stay connected.</span>
