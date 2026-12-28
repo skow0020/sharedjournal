@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
@@ -52,5 +52,18 @@ describe('EntryPhotoGallery', () => {
     await user.click(screen.getByRole('button', { name: 'Close image' }))
 
     expect(screen.queryByRole('button', { name: 'Close image' })).not.toBeInTheDocument()
+  })
+
+  it('returns focus to the opening thumbnail when closed with the keyboard', async () => {
+    const user = userEvent.setup()
+
+    render(<EntryPhotoGallery photos={photos} />)
+
+    const thumbnail = screen.getByRole('button', { name: 'View image 2 of 2' })
+    thumbnail.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard('{Escape}')
+
+    await waitFor(() => expect(thumbnail).toHaveFocus())
   })
 })

@@ -23,6 +23,7 @@ type EntryPhotoGalleryProps = {
 
 export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(null)
+  const openerRef = React.useRef<HTMLButtonElement | null>(null)
 
   const handlePrev = React.useCallback(() => {
     setOpenIndex((i) => (i !== null ? (i - 1 + photos.length) % photos.length : null))
@@ -50,7 +51,10 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
             key={photo.id}
             type="button"
             aria-label={`View image ${index + 1} of ${photos.length}`}
-            onClick={() => setOpenIndex(index)}
+            onClick={(event) => {
+              openerRef.current = event.currentTarget
+              setOpenIndex(index)
+            }}
             className="photo-print tape cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -72,6 +76,11 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
       >
         <DialogContent
           withFlair={false}
+          onCloseAutoFocus={(event) => {
+            // There is no DialogTrigger, so return focus to the thumbnail ourselves.
+            event.preventDefault()
+            openerRef.current?.focus()
+          }}
           className="max-w-4xl gap-0 rounded-sm bg-[var(--print)] p-3"
         >
           <DialogTitle className="sr-only">
