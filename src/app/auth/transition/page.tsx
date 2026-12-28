@@ -27,13 +27,16 @@ export default function AuthTransitionPage() {
 
   return (
     <PageFlairShell contentClassName="flex min-h-screen max-w-4xl items-center justify-center py-8">
-      <Card className="w-full max-w-md border-[#d9efe9] bg-white/95 dark:bg-zinc-900 dark:border-zinc-700 shadow-lg">
+      <Card className="tape w-full max-w-md">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-xl">Signing you in</CardTitle>
+          <CardTitle className="text-2xl">Signing you in</CardTitle>
           <CardDescription>Preparing your journal dashboard...</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center pb-8">
-          <LoaderCircleIcon className="h-8 w-8 animate-spin text-[#174f48]" aria-hidden="true" />
+          <LoaderCircleIcon
+            className="text-primary h-8 w-8 motion-safe:animate-spin"
+            aria-hidden="true"
+          />
           <span className="sr-only">Completing sign-in and redirecting to dashboard</span>
         </CardContent>
       </Card>

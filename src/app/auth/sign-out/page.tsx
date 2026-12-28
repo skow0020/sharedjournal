@@ -27,13 +27,16 @@ export default function SignOutTransitionPage() {
 
   return (
     <PageFlairShell contentClassName="flex min-h-screen max-w-4xl items-center justify-center py-8">
-      <Card className="w-full max-w-md border-[#d9efe9] bg-white/95 shadow-lg">
+      <Card className="tape w-full max-w-md">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-xl">Signing you out</CardTitle>
+          <CardTitle className="text-2xl">Signing you out</CardTitle>
           <CardDescription>Closing your session and returning home...</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center justify-center pb-8">
-          <LoaderCircleIcon className="h-8 w-8 animate-spin text-[#174f48]" aria-hidden="true" />
+          <LoaderCircleIcon
+            className="text-primary h-8 w-8 motion-safe:animate-spin"
+            aria-hidden="true"
+          />
           <span className="sr-only">Completing sign-out and redirecting to home page</span>
         </CardContent>
       </Card>

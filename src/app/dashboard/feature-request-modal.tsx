@@ -22,9 +22,7 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 
 type FeatureRequestModalProps = {
-  submitAction: (
-    input: SubmitFeatureRequestSurveyInput,
-  ) => Promise<SubmitFeatureRequestSurveyState>
+  submitAction: (input: SubmitFeatureRequestSurveyInput) => Promise<SubmitFeatureRequestSurveyState>
   dismissAction: (
     input: DismissFeatureRequestSurveyInput,
   ) => Promise<DismissFeatureRequestSurveyState>
@@ -121,7 +119,11 @@ export function FeatureRequestModal({
               placeholder="Example: A weekly email summary of new entries in journals I follow."
             />
           </div>
-          {error ? <p className="text-destructive text-sm">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="form-error">
+              {error}
+            </p>
+          ) : null}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={handleDismiss} disabled={pending}>
               No thanks

@@ -14,7 +14,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     <div className="flex min-h-[100svh] flex-col">
       <div className="flex-1">{children}</div>
 
-      <footer className="border-t bg-background/80">
+      <footer className="bg-background/80 border-t border-dashed">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-muted-foreground text-xs">
             © {year} SharedJournal. Private, invitation-only journaling.

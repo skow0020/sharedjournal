@@ -28,7 +28,10 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn('fixed inset-0 z-50 bg-black/50', className)}
+      className={cn(
+        'data-[state=open]:animate-in data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-[#1c120a]/60',
+        className,
+      )}
       {...props}
     />
   )
@@ -45,16 +48,15 @@ function DialogContent({ className, children, withFlair = true, ...props }: Dial
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'bg-background fixed top-[50%] left-[50%] z-50 grid w-[calc(100%_-_2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg',
-          'isolate overflow-hidden [&>*]:relative [&>*]:z-10',
+          'bg-card data-[state=open]:animate-in data-[state=open]:fade-in-0 fixed top-[50%] left-[50%] z-50 grid w-[calc(100%_-_2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border p-6 shadow-xl',
+          'isolate max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto [&>*]:relative [&>*]:z-10',
           className,
         )}
         {...props}
       >
         {withFlair ? (
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute -top-10 right-0 h-32 w-32 rounded-full bg-[#86e6d3]/18 blur-2xl" />
-            <div className="absolute bottom-0 -left-8 h-28 w-28 rounded-full bg-[#ffab92]/14 blur-2xl" />
+            <div className="washi-stripe absolute inset-x-0 top-0 h-1.5" />
           </div>
         ) : null}
         {children}
@@ -83,7 +85,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn('text-lg font-semibold', className)}
+      className={cn('font-heading text-xl font-semibold', className)}
       {...props}
     />
   )

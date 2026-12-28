@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
 
 import { Trash2 } from 'lucide-react'
 
@@ -12,6 +13,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { JournalCollaborator, JournalRecentPhoto, UserJournal } from '@/data/journals'
 import { buildEntryPhotoProxyUrl } from '@/lib/entry-image-storage'
+import { getToneClassName } from '@/lib/scrapbook-tone'
+import { cn } from '@/lib/utils'
 
 type JournalCardProps = {
   journal: UserJournal
@@ -39,9 +42,12 @@ export function JournalCard({
   recentPhotos,
 }: JournalCardProps) {
   const router = useRouter()
+  const [isOpening, startTransition] = useTransition()
 
   function handleNavigate() {
-    router.push(`/dashboard/journals/${journal.id}`)
+    startTransition(() => {
+      router.push(`/dashboard/journals/${journal.id}`)
+    })
   }
 
   function handleCardKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -60,18 +66,17 @@ export function JournalCard({
       aria-label={`Open ${journal.title}`}
       onClick={handleNavigate}
       onKeyDown={handleCardKeyDown}
-      className="relative gap-3 cursor-pointer transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:outline-none"
+      className={cn(
+        getToneClassName(journal.id),
+        'relative cursor-pointer gap-3 rounded-l-sm border-l-[0.75rem] border-l-[var(--tone)] transition-[translate,box-shadow] hover:shadow-lg motion-safe:hover:-translate-y-0.5',
+      )}
     >
       <CardHeader className="relative z-10">
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1 space-y-1.5">
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle className="flex flex-wrap items-center gap-2 text-2xl break-words">
               <span>{journal.title}</span>
-              {!journal.isOwner ? (
-                <span className="rounded-full border border-[#d4e6ff] bg-[#f5f9ff] px-2 py-0.5 text-xs font-medium text-[#1f4b7a]">
-                  Shared with you
-                </span>
-              ) : null}
+              {!journal.isOwner ? <span className="sticker font-sans">Shared with you</span> : null}
             </CardTitle>
             <CardDescription>{journal.description || 'No description'}</CardDescription>
           </div>
@@ -103,20 +108,24 @@ export function JournalCard({
           <CollaboratorsAccordion collaborators={collaborators} maxVisible={5} />
         </InteractiveSection>
         {recentPhotos.length > 0 ? (
-          <div className="mt-3 grid grid-cols-3 gap-1.5 overflow-hidden rounded-md">
+          <div className="mt-4 grid grid-cols-3 gap-3 px-1 pt-1 sm:max-w-md">
             {recentPhotos.map((photo) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={photo.id}
-                src={buildEntryPhotoProxyUrl(photo.entryId, photo.id)}
-                alt=""
-                aria-hidden
-                loading="lazy"
-                className="aspect-square w-full object-cover"
-              />
+              <div key={photo.id} className="photo-print tape">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={buildEntryPhotoProxyUrl(photo.entryId, photo.id)}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+              </div>
             ))}
           </div>
         ) : null}
+        <p role="status" className={isOpening ? 'text-muted-foreground mt-3 text-sm' : 'sr-only'}>
+          {isOpening ? 'Opening journal...' : null}
+        </p>
       </CardContent>
     </Card>
   )

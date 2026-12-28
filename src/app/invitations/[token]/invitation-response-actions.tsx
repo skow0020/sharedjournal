@@ -31,7 +31,7 @@ export function InvitationResponseActions({
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <Button type="button" disabled={pending} onClick={() => runAction(acceptAction)}>
         Accept invite
       </Button>
@@ -43,6 +43,9 @@ export function InvitationResponseActions({
       >
         Decline
       </Button>
+      <span role="status" className="text-muted-foreground text-sm">
+        {pending ? 'Sending your answer...' : null}
+      </span>
     </div>
   )
 }

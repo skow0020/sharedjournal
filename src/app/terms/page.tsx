@@ -17,7 +17,9 @@ export default function TermsPage() {
   return (
     <PageFlairShell contentClassName="max-w-3xl space-y-6">
       <section className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          <span className="sketch-underline">Terms of Service</span>
+        </h1>
         <p className="text-muted-foreground text-sm">
           By using SharedJournal, you agree to these basic terms.
         </p>
@@ -29,7 +31,7 @@ export default function TermsPage() {
           <CardTitle>Acceptable use</CardTitle>
           <CardDescription>Use SharedJournal lawfully and respect other users.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>Do not use the service for unlawful, abusive, or unauthorized activity.</p>
           <p>Do not attempt to disrupt, reverse engineer, or compromise the service.</p>
           <p>You are responsible for content you create and share in journals.</p>
@@ -44,7 +46,7 @@ export default function TermsPage() {
             rules.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>You must keep your account credentials secure.</p>
           <p>Journal owners control collaborator access and invitations.</p>
           <p>
@@ -59,7 +61,7 @@ export default function TermsPage() {
           <CardTitle>Service terms</CardTitle>
           <CardDescription>SharedJournal is provided on an as-available basis.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>Features may change over time as the product evolves.</p>
           <p>We may suspend accounts that violate these terms.</p>
           <p>
@@ -80,7 +82,7 @@ export default function TermsPage() {
           <CardTitle>Support payments and refunds</CardTitle>
           <CardDescription>Support payments are optional one-time contributions.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>
             Support payments help fund SharedJournal operations and are not tax-deductible
             charitable donations.

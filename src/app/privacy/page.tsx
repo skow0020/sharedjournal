@@ -17,7 +17,9 @@ export default function PrivacyPage() {
   return (
     <PageFlairShell contentClassName="max-w-3xl space-y-6">
       <section className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          <span className="sketch-underline">Privacy Policy</span>
+        </h1>
         <p className="text-muted-foreground text-sm">
           SharedJournal is designed for private, invitation-only journaling.
         </p>
@@ -31,7 +33,7 @@ export default function PrivacyPage() {
             We collect only the information needed to operate SharedJournal.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>
             Account information from sign-in providers, including email and basic profile details.
           </p>
@@ -47,7 +49,7 @@ export default function PrivacyPage() {
             Data is used to provide core product features and keep the app secure.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>Authenticate accounts and manage journal access controls.</p>
           <p>Store and display entries, photos, and collaborator activity.</p>
           <p>Detect abuse, troubleshoot errors, and improve performance.</p>
@@ -62,7 +64,7 @@ export default function PrivacyPage() {
             the app.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>
             Service providers include authentication, hosting, analytics, and database
             infrastructure.
@@ -86,7 +88,7 @@ export default function PrivacyPage() {
           <CardTitle>Payment processing</CardTitle>
           <CardDescription>Support payments are processed by Stripe.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="text-muted-foreground space-y-2 text-sm leading-6">
           <p>
             When you choose to support SharedJournal, payment information is handled by Stripe, our
             payment processor.

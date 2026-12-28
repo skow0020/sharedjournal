@@ -10,6 +10,8 @@ import {
 } from '@/app/dashboard/journals/[journalId]/actions'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { getToneClassName } from '@/lib/scrapbook-tone'
+import { cn } from '@/lib/utils'
 
 interface EntryCommentsProps {
   entryId: string
@@ -19,6 +21,7 @@ interface EntryCommentsProps {
     id: string
     content: string
     createdAt: Date
+    authorUserId?: string
     author: { displayName: string | null }
   }>
   canComment: boolean
@@ -76,7 +79,11 @@ function CommentForm({
         maxLength={2000}
         placeholder="Add a reflection..."
       />
-      {state.error ? <p className="text-destructive text-sm">{state.error}</p> : null}
+      {state.error ? (
+        <p role="alert" className="form-error">
+          {state.error}
+        </p>
+      ) : null}
       <Button type="submit" disabled={pending} size="sm">
         {pending ? 'Reflecting...' : 'Reflect'}
       </Button>
@@ -95,11 +102,17 @@ export function EntryComments({
     <div className="mt-4">
       <div className="space-y-3">
         {comments.map((c) => (
-          <div key={c.id} className="rounded bg-muted px-3 py-2 text-sm">
-            <div className="font-medium text-xs text-muted-foreground mb-1">
+          <div
+            key={c.id}
+            className={cn(
+              getToneClassName(c.authorUserId ?? ''),
+              'bg-muted rounded-r-md border-l-4 border-l-[var(--tone)] px-3 py-2 text-sm leading-6',
+            )}
+          >
+            <div className="mb-1 text-xs font-bold text-[var(--tone)]">
               {c.author.displayName || 'Anonymous'} · {format(c.createdAt, 'MMM d, yyyy h:mm a')}
             </div>
-            <div>{c.content}</div>
+            <div className="break-words">{c.content}</div>
           </div>
         ))}
       </div>

@@ -70,7 +70,7 @@ export function OwnedPendingInvitations({
   return (
     <div className="grid gap-3 lg:grid-cols-2">
       {visibleInvitations.map((invitation) => (
-        <Card key={invitation.id}>
+        <Card key={invitation.id} className="border-dashed">
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-2">
@@ -91,7 +91,9 @@ export function OwnedPendingInvitations({
               </Button>
             </div>
             {errorByInvitationId[invitation.id] ? (
-              <p className="text-destructive text-sm">{errorByInvitationId[invitation.id]}</p>
+              <p role="alert" className="form-error">
+                {errorByInvitationId[invitation.id]}
+              </p>
             ) : null}
           </CardHeader>
         </Card>

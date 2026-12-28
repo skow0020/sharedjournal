@@ -127,8 +127,16 @@ export function InviteUserModal({ journalId, journalTitle, action }: InviteUserM
               required
             />
           </div>
-          {state.error ? <p className="text-destructive text-sm">{state.error}</p> : null}
-          {state.successMessage ? <p className="text-sm">{state.successMessage}</p> : null}
+          {state.error ? (
+            <p role="alert" className="form-error">
+              {state.error}
+            </p>
+          ) : null}
+          {state.successMessage ? (
+            <p role="status" className="form-success">
+              {state.successMessage}
+            </p>
+          ) : null}
           {state.inviteLink ? (
             <p className="text-muted-foreground text-sm break-all">
               Invite link: {state.inviteLink}
@@ -146,7 +154,11 @@ export function InviteUserModal({ journalId, journalTitle, action }: InviteUserM
             <Button
               type="submit"
               disabled={pending || sent}
-              className={sent ? 'bg-green-600 hover:bg-green-700' : ''}
+              className={
+                sent
+                  ? 'bg-success text-success-foreground hover:bg-success disabled:opacity-100'
+                  : ''
+              }
             >
               {pending ? 'Sending...' : sent ? 'Invite sent!' : 'Send invite'}
             </Button>

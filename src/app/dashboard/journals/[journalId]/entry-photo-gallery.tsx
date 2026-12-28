@@ -23,6 +23,7 @@ type EntryPhotoGalleryProps = {
 
 export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(null)
+  const openerRef = React.useRef<HTMLButtonElement | null>(null)
 
   const handlePrev = React.useCallback(() => {
     setOpenIndex((i) => (i !== null ? (i - 1 + photos.length) % photos.length : null))
@@ -44,21 +45,24 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
 
   return (
     <>
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className="mt-5 grid grid-cols-2 gap-4 px-1 pt-1 sm:grid-cols-3">
         {photos.map((photo, index) => (
           <button
             key={photo.id}
             type="button"
             aria-label={`View image ${index + 1} of ${photos.length}`}
-            onClick={() => setOpenIndex(index)}
-            className="focus-visible:ring-ring overflow-hidden rounded-md border focus-visible:ring-2 focus-visible:outline-none"
+            onClick={(event) => {
+              openerRef.current = event.currentTarget
+              setOpenIndex(index)
+            }}
+            className="photo-print tape cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.src}
               alt={`Entry image ${index + 1}`}
               loading="lazy"
-              className="h-32 w-full object-cover transition-opacity hover:opacity-80"
+              className="h-36 w-full object-cover sm:h-40"
             />
           </button>
         ))}
@@ -70,7 +74,15 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
           if (!open) setOpenIndex(null)
         }}
       >
-        <DialogContent withFlair={false} className="max-w-4xl gap-0 p-2">
+        <DialogContent
+          withFlair={false}
+          onCloseAutoFocus={(event) => {
+            // There is no DialogTrigger, so return focus to the thumbnail ourselves.
+            event.preventDefault()
+            openerRef.current?.focus()
+          }}
+          className="max-w-4xl gap-0 rounded-sm bg-[var(--print)] p-3"
+        >
           <DialogTitle className="sr-only">
             {openIndex !== null ? `Image ${openIndex + 1} of ${photos.length}` : 'Image'}
           </DialogTitle>
@@ -86,7 +98,7 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
                   variant="outline"
                   size="sm"
                   aria-label="Close image"
-                  className="absolute right-1 top-1 z-10 border-0 bg-black/40 text-white hover:bg-black/60 hover:text-white"
+                  className="absolute right-1 top-1 z-10 border-0 bg-black/60 text-white hover:bg-black/80 hover:text-white focus-visible:outline-white"
                 >
                   <XIcon className="h-4 w-4" />
                 </Button>
@@ -95,7 +107,7 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
               <img
                 src={photos[openIndex].src}
                 alt={`Entry image ${openIndex + 1}`}
-                className="max-h-[80vh] w-full rounded object-contain"
+                className="max-h-[80vh] w-full bg-black object-contain"
               />
               {photos.length > 1 && (
                 <>
@@ -105,7 +117,7 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
                     size="sm"
                     aria-label="Previous image"
                     onClick={handlePrev}
-                    className="absolute left-1 top-1/2 -translate-y-1/2 border-0 bg-black/40 text-white hover:bg-black/60 hover:text-white"
+                    className="absolute left-1 top-1/2 -translate-y-1/2 border-0 bg-black/60 text-white hover:bg-black/80 hover:text-white focus-visible:outline-white"
                   >
                     <ChevronLeftIcon className="h-5 w-5" />
                   </Button>
@@ -115,7 +127,7 @@ export function EntryPhotoGallery({ photos }: EntryPhotoGalleryProps) {
                     size="sm"
                     aria-label="Next image"
                     onClick={handleNext}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 border-0 bg-black/40 text-white hover:bg-black/60 hover:text-white"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 border-0 bg-black/60 text-white hover:bg-black/80 hover:text-white focus-visible:outline-white"
                   >
                     <ChevronRightIcon className="h-5 w-5" />
                   </Button>

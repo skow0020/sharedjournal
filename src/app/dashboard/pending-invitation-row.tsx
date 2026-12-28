@@ -70,10 +70,12 @@ export function PendingInvitationRow({
   }
 
   return (
-    <div className="space-y-2 rounded-lg border bg-muted/20 px-3 py-3">
+    <div className="bg-card space-y-2 rounded-lg border border-dashed px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm font-medium leading-none">{invitation.journalTitle}</p>
+          <p className="font-heading text-base leading-snug font-semibold">
+            {invitation.journalTitle}
+          </p>
           <p className="text-muted-foreground text-xs">
             Invited as {invitation.role} · Expires {format(invitation.expiresAt, 'MMM d, yyyy')}
           </p>
@@ -103,7 +105,11 @@ export function PendingInvitationRow({
           </Button>
         </div>
       </div>
-      {error ? <p className="text-destructive text-xs">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }

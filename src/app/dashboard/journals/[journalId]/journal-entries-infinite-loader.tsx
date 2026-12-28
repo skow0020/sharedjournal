@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useTransition } from 'react'
+import { LoaderCircleIcon } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 type JournalEntriesInfiniteLoaderProps = {
@@ -70,8 +71,11 @@ export function JournalEntriesInfiniteLoader({
     <div
       ref={triggerRef}
       aria-live="polite"
-      className="text-muted-foreground py-4 text-center text-sm"
+      className="text-muted-foreground flex items-center justify-center gap-2 py-4 text-sm"
     >
+      {isPending ? (
+        <LoaderCircleIcon className="size-4 motion-safe:animate-spin" aria-hidden="true" />
+      ) : null}
       {isPending ? 'Loading more entries...' : 'Scroll to load more entries'}
     </div>
   )
