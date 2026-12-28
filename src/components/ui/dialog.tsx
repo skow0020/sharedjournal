@@ -45,7 +45,7 @@ function DialogContent({ className, children, withFlair = true, ...props }: Dial
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg',
+          'bg-background fixed top-[50%] left-[50%] z-50 grid w-[calc(100%_-_2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg',
           'isolate overflow-hidden [&>*]:relative [&>*]:z-10',
           className,
         )}

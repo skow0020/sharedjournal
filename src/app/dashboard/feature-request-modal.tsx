@@ -28,14 +28,27 @@ type FeatureRequestModalProps = {
   dismissAction: (
     input: DismissFeatureRequestSurveyInput,
   ) => Promise<DismissFeatureRequestSurveyState>
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  showTrigger?: boolean
+  onHidden?: () => void
 }
 
-export function FeatureRequestModal({ submitAction, dismissAction }: FeatureRequestModalProps) {
-  const [open, setOpen] = useState(false)
+export function FeatureRequestModal({
+  submitAction,
+  dismissAction,
+  open: controlledOpen,
+  onOpenChange,
+  showTrigger = true,
+  onHidden,
+}: FeatureRequestModalProps) {
+  const [internalOpen, setInternalOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [requestText, setRequestText] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+  const open = controlledOpen ?? internalOpen
+  const setOpen = onOpenChange ?? setInternalOpen
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -66,6 +79,7 @@ export function FeatureRequestModal({ submitAction, dismissAction }: FeatureRequ
       setError(null)
       setOpen(false)
       setHidden(true)
+      onHidden?.()
     })
   }
 
@@ -79,11 +93,13 @@ export function FeatureRequestModal({ submitAction, dismissAction }: FeatureRequ
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button size="sm" variant="outline">
-          Share feedback
-        </Button>
-      </DialogTrigger>
+      {showTrigger ? (
+        <DialogTrigger asChild>
+          <Button size="sm" variant="outline">
+            Share feedback
+          </Button>
+        </DialogTrigger>
+      ) : null}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Help shape SharedJournal</DialogTitle>
