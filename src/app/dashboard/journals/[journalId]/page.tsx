@@ -136,12 +136,7 @@ export default async function JournalDetailsPage({
 
   return (
     <main className="relative mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
-      <section
-        className={cn(
-          getToneClassName(journal.id),
-          'bg-card shadow-paper rounded-lg rounded-l-sm border border-l-[0.75rem] border-l-[var(--tone)] p-4 sm:p-6',
-        )}
-      >
+      <section className="space-y-2">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1 space-y-2">
             <Link
