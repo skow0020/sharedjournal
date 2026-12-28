@@ -9,7 +9,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-display), ui-serif, Georgia, serif;
-  --font-hand: var(--font-script), ui-serif, cursive;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);

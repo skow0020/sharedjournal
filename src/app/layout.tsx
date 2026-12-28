@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ClerkProvider, GoogleOneTap } from '@clerk/nextjs'
-import { Caveat, Fraunces, Nunito_Sans } from 'next/font/google'
+import { Fraunces, Nunito_Sans } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -14,11 +14,6 @@ const bodyFont = Nunito_Sans({
 
 const headingFont = Fraunces({
   variable: '--font-display',
-  subsets: ['latin'],
-})
-
-const handFont = Caveat({
-  variable: '--font-script',
   subsets: ['latin'],
 })
 
@@ -57,7 +52,7 @@ export default function RootLayout({
     <ClerkProvider afterSignOutUrl="/auth/sign-out" appearance={clerkAppearance}>
       <html
         lang="en"
-        className={`${bodyFont.variable} ${headingFont.variable} ${handFont.variable}`}
+        className={`${bodyFont.variable} ${headingFont.variable}`}
         suppressHydrationWarning
       >
         <body className="antialiased" suppressHydrationWarning>
