@@ -84,19 +84,23 @@ export function ExportJournalsButton({
         </DialogHeader>
 
         <div className="space-y-3">
-          {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
+          {state.error ? (
+            <p role="alert" className="form-error">
+              {state.error}
+            </p>
+          ) : null}
 
           {state.downloadUrl ? (
-            <div className="space-y-3 rounded-md border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-950">
+            <div className="space-y-3 border-success/40 bg-success/10 rounded-md border p-4">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-5 text-green-600 dark:text-green-400" aria-hidden />
-                <p className="font-medium text-green-900 dark:text-green-100">Export ready!</p>
+                <CheckCircle2 className="text-success size-5" aria-hidden />
+                <p className="font-heading font-semibold">Export ready!</p>
               </div>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm">
                 Your ZIP export is ready to download. Download via the link below.
               </p>
               {expiresAt ? (
-                <p className="text-xs text-gray-600 dark:text-gray-400">
+                <p className="text-muted-foreground text-xs">
                   Link expires in 24 hours ({format(expiresAt, 'MMM d, h:mm a')})
                 </p>
               ) : null}

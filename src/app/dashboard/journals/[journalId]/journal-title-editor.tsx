@@ -5,7 +5,7 @@ type JournalTitleEditorProps = {
 export function JournalTitleEditor({ title }: JournalTitleEditorProps) {
   return (
     <h1
-      className="line-clamp-2 text-2xl font-semibold tracking-tight break-words sm:text-3xl sm:line-clamp-none"
+      className="line-clamp-2 text-3xl font-semibold tracking-tight break-words sm:line-clamp-none sm:text-4xl"
       title={title}
     >
       {title}

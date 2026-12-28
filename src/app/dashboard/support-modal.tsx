@@ -17,7 +17,9 @@ import {
 
 type SupportModalProps = {
   open: boolean
-  onDismiss: (input: DismissSupportModalInput) => Promise<{ error: string | null; success: boolean }>
+  onDismiss: (
+    input: DismissSupportModalInput,
+  ) => Promise<{ error: string | null; success: boolean }>
 }
 
 export function SupportModal({ open, onDismiss }: SupportModalProps) {
@@ -49,32 +51,36 @@ export function SupportModal({ open, onDismiss }: SupportModalProps) {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={(newOpen) => {
-      if (!newOpen) {
-        handleDismiss(7)
-      } else {
-        setIsOpen(newOpen)
-      }
-    }}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(newOpen) => {
+        if (!newOpen) {
+          handleDismiss(7)
+        } else {
+          setIsOpen(newOpen)
+        }
+      }}
+    >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <CoffeeIcon className="h-5 w-5 text-amber-600" aria-hidden="true" />
+            <CoffeeIcon className="text-primary h-5 w-5" aria-hidden="true" />
             <DialogTitle>A little support goes a long way</DialogTitle>
           </div>
-            <DialogDescription>
+          <DialogDescription>
             If you enjoy using SharedJournal, consider supporting its development.
-            </DialogDescription>
-          </DialogHeader>
+          </DialogDescription>
+        </DialogHeader>
 
-          <div className="space-y-4 py-4">
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950">
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium text-amber-900 dark:text-amber-100">
-                <HeartIcon className="h-4 w-4" aria-hidden="true" />
-                This web app has been developed and maintained by one person so if you care about its survival, consider buying him a coffee or beer.
-              </p>
-            </div>
+        <div className="space-y-4 py-4">
+          <div className="bg-kraft/40 rounded-lg border border-dashed p-4">
+            <p className="flex items-start gap-2 text-sm leading-6 font-medium">
+              <HeartIcon className="text-destructive mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+              This web app has been developed and maintained by one person so if you care about its
+              survival, consider buying him a coffee or beer.
+            </p>
           </div>
+        </div>
 
         <DialogFooter className="flex gap-2 sm:flex-row">
           <Button

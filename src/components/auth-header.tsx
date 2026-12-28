@@ -3,6 +3,7 @@
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Button } from '@/components/ui/button'
 
 export function AuthHeader() {
   const pathname = usePathname()
@@ -12,18 +13,16 @@ export function AuthHeader() {
   }
 
   return (
-    <header className="flex justify-end gap-3 p-4">
+    <header className="flex items-center justify-end gap-3 border-b border-dashed p-4">
       <ThemeToggle />
       <Show when="signed-out">
         <SignInButton mode="modal" forceRedirectUrl="/auth/transition">
-          <button className="cursor-pointer rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-100 dark:border-zinc-600 dark:text-white dark:hover:bg-zinc-800">
+          <Button variant="outline" className="rounded-full">
             Sign In
-          </button>
+          </Button>
         </SignInButton>
         <SignUpButton mode="modal" forceRedirectUrl="/auth/transition">
-          <button className="cursor-pointer rounded-full bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800">
-            Sign Up
-          </button>
+          <Button className="rounded-full">Sign Up</Button>
         </SignUpButton>
       </Show>
       <Show when="signed-in">

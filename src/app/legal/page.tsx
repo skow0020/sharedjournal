@@ -14,7 +14,9 @@ export default function LegalPage() {
   return (
     <PageFlairShell contentClassName="max-w-3xl space-y-6">
       <section className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Legal</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          <span className="sketch-underline">Legal</span>
+        </h1>
         <p className="text-muted-foreground text-sm">
           Legal policies for SharedJournal users in the United States.
         </p>

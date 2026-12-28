@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SignInButton } from '@clerk/nextjs'
+import { MailQuestionIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { acceptInvitationAction, declineInvitationAction } from '@/app/invitations/[token]/actions'
@@ -7,6 +8,7 @@ import { InvitationResponseActions } from '@/app/invitations/[token]/invitation-
 import { PageFlairShell } from '@/components/page-flair-shell'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { getInvitationByToken } from '@/data/invitations'
 import { getCurrentAppUser } from '@/lib/get-current-app-user'
 import { getCurrentUserEmail } from '@/lib/get-current-user-email'
@@ -24,12 +26,15 @@ type InvitationPageProps = {
 function InvitationStateCard({ title, description }: { title: string; description: ReactNode }) {
   return (
     <PageFlairShell contentClassName="max-w-2xl">
-      <Card>
-        <CardHeader>
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
-      </Card>
+      <Empty className="tape">
+        <EmptyHeader>
+          <EmptyMedia>
+            <MailQuestionIcon />
+          </EmptyMedia>
+          <EmptyTitle>{title}</EmptyTitle>
+          <EmptyDescription>{description}</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
     </PageFlairShell>
   )
 }
@@ -85,9 +90,9 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
 
   return (
     <PageFlairShell contentClassName="max-w-2xl">
-      <Card>
+      <Card className="tape">
         <CardHeader>
-          <CardTitle>Journal invitation</CardTitle>
+          <CardTitle className="text-2xl">Journal invitation</CardTitle>
           <CardDescription>
             You were invited to join{' '}
             <span className="font-medium">{invitationLookup.invitation.journalTitle}</span> as an{' '}
@@ -112,7 +117,7 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
               declineAction={declineInvitationAction}
             />
           ) : (
-            <p className="text-destructive text-sm">
+            <p role="alert" className="form-error">
               You are signed in as <span className="font-medium">{currentUserEmail}</span>. Sign in
               with <span className="font-medium">{invitationLookup.invitation.inviteeEmail}</span>{' '}
               to accept this invite.

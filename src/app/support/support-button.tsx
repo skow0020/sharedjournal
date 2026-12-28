@@ -53,7 +53,11 @@ export function SupportButton({ amountCents, action, redirectToCheckout }: Suppo
       <Button type="button" className="w-full" onClick={onClick} disabled={pending}>
         {pending ? 'Opening checkout...' : `$${(amountCents / 100).toFixed(2)}`}
       </Button>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }

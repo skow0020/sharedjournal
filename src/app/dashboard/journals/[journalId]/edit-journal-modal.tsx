@@ -123,7 +123,11 @@ export function EditJournalModal({
               maxLength={2000}
             />
           </div>
-          {state.error ? <p className="text-destructive text-sm">{state.error}</p> : null}
+          {state.error ? (
+            <p role="alert" className="form-error">
+              {state.error}
+            </p>
+          ) : null}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               Cancel

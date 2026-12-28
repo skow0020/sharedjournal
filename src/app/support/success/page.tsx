@@ -4,9 +4,17 @@ import { redirect } from 'next/navigation'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageFlairShell } from '@/components/page-flair-shell'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { getSupportPaymentForUserByCheckoutSession } from '@/data/support-payments'
 import { getCurrentAppUser } from '@/lib/get-current-app-user'
-import { CoffeeIcon } from 'lucide-react'
+import { CoffeeIcon, HourglassIcon, SearchIcon } from 'lucide-react'
 
 type SupportSuccessPageProps = {
   searchParams?: Promise<{
@@ -34,14 +42,17 @@ export default async function SupportSuccessPage({ searchParams }: SupportSucces
   if (!sessionId) {
     return (
       <PageFlairShell contentClassName="max-w-2xl">
-        <Card>
-          <CardHeader>
-            <CardTitle>Checkout session not found</CardTitle>
-            <CardDescription>
+        <Empty>
+          <EmptyHeader>
+            <EmptyMedia>
+              <SearchIcon />
+            </EmptyMedia>
+            <EmptyTitle>Checkout session not found</EmptyTitle>
+            <EmptyDescription>
               We could not find your checkout session. Please try again from the support page.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
             <Link
               href="/buy-me-coffee"
               className="text-muted-foreground inline-flex items-center gap-1 underline-offset-4 hover:underline"
@@ -49,8 +60,8 @@ export default async function SupportSuccessPage({ searchParams }: SupportSucces
               <CoffeeIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Buy me coffee</span>
             </Link>
-          </CardContent>
-        </Card>
+          </EmptyContent>
+        </Empty>
       </PageFlairShell>
     )
   }
@@ -63,14 +74,17 @@ export default async function SupportSuccessPage({ searchParams }: SupportSucces
   if (!payment) {
     return (
       <PageFlairShell contentClassName="max-w-2xl">
-        <Card>
-          <CardHeader>
-            <CardTitle>Contribution record not found</CardTitle>
-            <CardDescription>
+        <Empty>
+          <EmptyHeader>
+            <EmptyMedia>
+              <HourglassIcon />
+            </EmptyMedia>
+            <EmptyTitle>Contribution record not found</EmptyTitle>
+            <EmptyDescription>
               Your payment may still be processing. Please check back in a moment.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
             <Link
               href="/buy-me-coffee"
               className="text-muted-foreground inline-flex items-center gap-1 underline-offset-4 hover:underline"
@@ -78,8 +92,8 @@ export default async function SupportSuccessPage({ searchParams }: SupportSucces
               <CoffeeIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Buy me coffee</span>
             </Link>
-          </CardContent>
-        </Card>
+          </EmptyContent>
+        </Empty>
       </PageFlairShell>
     )
   }
@@ -88,7 +102,7 @@ export default async function SupportSuccessPage({ searchParams }: SupportSucces
 
   return (
     <PageFlairShell contentClassName="max-w-2xl space-y-6">
-      <Card>
+      <Card className="tape">
         <CardHeader>
           <CardTitle>Thank you for your support!</CardTitle>
           <CardDescription>

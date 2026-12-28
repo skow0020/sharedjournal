@@ -2,7 +2,7 @@
 
 import { upload } from '@vercel/blob/client'
 import { format } from 'date-fns'
-import { Camera, Mic, MicOff } from 'lucide-react'
+import { Camera, LoaderCircleIcon, Mic, MicOff } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useTransition } from 'react'
 
@@ -538,6 +538,7 @@ export function CreateEntryModal({ journalId, action, cleanupAction }: CreateEnt
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
                 required
+                className="min-h-40"
               />
               {isMobile && isSpeechRecognitionSupported ? (
                 <div className="space-y-2">
@@ -568,7 +569,11 @@ export function CreateEntryModal({ journalId, action, cleanupAction }: CreateEnt
                   ) : null}
                 </div>
               ) : null}
-              {speechError ? <p className="text-destructive text-sm">{speechError}</p> : null}
+              {speechError ? (
+                <p role="alert" className="form-error">
+                  {speechError}
+                </p>
+              ) : null}
             </div>
             <div className="space-y-2">
               <label htmlFor="entry-date" className="text-sm font-medium">
@@ -640,15 +645,21 @@ export function CreateEntryModal({ journalId, action, cleanupAction }: CreateEnt
               {selectedImages.length > 0 ? (
                 <div className="grid grid-cols-2 gap-2">
                   {selectedImages.map((image) => (
-                    <div key={image.id} className="space-y-2 rounded-md border p-2">
+                    <div key={image.id} className="space-y-2 rounded-md border border-dashed p-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={image.previewUrl}
                         alt={image.fileName}
-                        className="h-20 w-full rounded-sm object-cover sm:h-24"
+                        className="shadow-paper h-20 w-full border-4 border-[var(--print)] object-cover sm:h-24"
                       />
                       <p className="truncate text-xs">{image.fileName}</p>
                       <p className="text-muted-foreground text-xs">
+                        {image.status === 'uploading' ? (
+                          <LoaderCircleIcon
+                            className="mr-1 inline size-3 motion-safe:animate-spin"
+                            aria-hidden="true"
+                          />
+                        ) : null}
                         {image.status === 'uploading' ? 'Uploading...' : null}
                         {image.status === 'uploaded' ? 'Uploaded' : null}
                         {image.status === 'error' ? image.errorMessage || 'Upload failed.' : null}
@@ -668,11 +679,19 @@ export function CreateEntryModal({ journalId, action, cleanupAction }: CreateEnt
                   ))}
                 </div>
               ) : null}
-              {uploadError ? <p className="text-destructive text-sm">{uploadError}</p> : null}
+              {uploadError ? (
+                <p role="alert" className="form-error">
+                  {uploadError}
+                </p>
+              ) : null}
             </div>
-            {state.error ? <p className="text-destructive text-sm">{state.error}</p> : null}
+            {state.error ? (
+              <p role="alert" className="form-error">
+                {state.error}
+              </p>
+            ) : null}
           </div>
-          <DialogFooter className="border-t px-6 py-4">
+          <DialogFooter className="border-t border-dashed px-6 py-4">
             <Button
               type="button"
               variant="outline"

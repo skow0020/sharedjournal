@@ -64,7 +64,7 @@ export function JournalEntriesDateFilter({ value }: JournalEntriesDateFilterProp
           onChange={(event) => applyDate(event.target.value)}
           onClick={openDatePicker}
           aria-busy={isPending}
-          className="w-full sm:w-auto"
+          className="w-full aria-busy:opacity-60 sm:w-auto"
         />
         {value ? (
           <Button

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
+import { BookHeartIcon } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   acceptDashboardInvitationAction,
   createJournalAction,
@@ -18,7 +18,7 @@ import { SupportModal } from '@/app/dashboard/support-modal'
 import { JournalCard } from '@/app/dashboard/journal-card'
 import { PendingInvitationRow } from '@/app/dashboard/pending-invitation-row'
 import { Button } from '@/components/ui/button'
-import { PageFlairBackdrop } from '@/components/page-flair-shell'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { getPendingInvitationsForEmail } from '@/data/invitations'
 import { getFeatureRequestSurveyResponseForUser } from '@/data/feature-requests'
 import { getSupportModalDismissalForUser } from '@/data/support-modal-dismissals'
@@ -108,94 +108,93 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <SupportModal open={shouldShowSupportModal} onDismiss={dismissSupportModalAction} />
       ) : null}
       <main className="relative mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
-      <PageFlairBackdrop
-        className="fixed inset-0 -z-10 overflow-hidden"
-        topOrbClassName="-top-32 right-0 h-96 w-96 bg-[#86e6d3]/24"
-        bottomOrbClassName="bottom-0 -left-32 h-96 w-96 bg-[#ffab92]/18"
-      />
-      <section className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-          <h1 className="text-3xl font-semibold tracking-tight">Your Journals</h1>
-          <DashboardHeaderActions
-            createAction={createJournalAction}
-            featureRequestActions={
-              shouldShowFeatureRequestPrompt
-                ? {
-                    submitAction: submitFeatureRequestSurveyAction,
-                    dismissAction: dismissFeatureRequestSurveyAction,
-                  }
-                : undefined
-            }
-            exportAction={isOwnerJournalExportEnabled ? generateOwnerExportAction : undefined}
-          />
-        </div>
-      </section>
-
-      {pendingInvitations.length > 0 ? (
-        <section className="space-y-2">
-          <h2 className="text-muted-foreground text-sm font-medium uppercase tracking-wide">
-            Pending invites
-          </h2>
-          <div className="grid gap-3">
-            {pendingInvitations.map((invitation) => (
-              <PendingInvitationRow
-                key={invitation.id}
-                invitation={invitation}
-                acceptAction={acceptDashboardInvitationAction}
-                declineAction={declineDashboardInvitationAction}
-              />
-            ))}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <h1 className="text-4xl font-semibold tracking-tight">Your Journals</h1>
+            <DashboardHeaderActions
+              createAction={createJournalAction}
+              featureRequestActions={
+                shouldShowFeatureRequestPrompt
+                  ? {
+                      submitAction: submitFeatureRequestSurveyAction,
+                      dismissAction: dismissFeatureRequestSurveyAction,
+                    }
+                  : undefined
+              }
+              exportAction={isOwnerJournalExportEnabled ? generateOwnerExportAction : undefined}
+            />
           </div>
         </section>
-      ) : null}
 
-      {userJournals.length === 0 ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>No journals found</CardTitle>
-            <CardDescription>You are not a member of any journals yet.</CardDescription>
-          </CardHeader>
-        </Card>
-      ) : (
-        userJournals.map((journal) => (
-          <JournalCard
-            key={journal.id}
-            journal={journal}
-            collaborators={collaboratorsByJournal.get(journal.id) ?? []}
-            deleteAction={deleteJournalAction}
-            recentPhotos={recentPhotosByJournal.get(journal.id) ?? []}
-          />
-        ))
-      )}
+        {pendingInvitations.length > 0 ? (
+          <section className="space-y-2">
+            <h2 className="text-xl font-semibold tracking-tight">Pending invites</h2>
+            <div className="grid gap-3">
+              {pendingInvitations.map((invitation) => (
+                <PendingInvitationRow
+                  key={invitation.id}
+                  invitation={invitation}
+                  acceptAction={acceptDashboardInvitationAction}
+                  declineAction={declineDashboardInvitationAction}
+                />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
-      {totalPages > 1 ? (
-        <section className="flex items-center justify-between gap-3 border-t pt-3">
-          <p className="text-muted-foreground text-sm">
-            Page {safePage} of {totalPages}
-          </p>
-          <div className="flex items-center gap-2">
-            {safePage > 1 ? (
-              <Button asChild variant="outline" size="sm">
-                <Link href={`/dashboard?page=${safePage - 1}`}>Previous</Link>
-              </Button>
-            ) : (
-              <Button type="button" variant="outline" size="sm" disabled>
-                Previous
-              </Button>
-            )}
-            {safePage < totalPages ? (
-              <Button asChild variant="outline" size="sm">
-                <Link href={`/dashboard?page=${safePage + 1}`}>Next</Link>
-              </Button>
-            ) : (
-              <Button type="button" variant="outline" size="sm" disabled>
-                Next
-              </Button>
-            )}
-          </div>
-        </section>
-      ) : null}
-    </main>
+        {userJournals.length === 0 ? (
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia>
+                <BookHeartIcon />
+              </EmptyMedia>
+              <EmptyTitle>No journals found</EmptyTitle>
+              <EmptyDescription>You are not a member of any journals yet.</EmptyDescription>
+              <EmptyDescription>
+                Your first shared keepsake is one “Add journal” away.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : (
+          userJournals.map((journal) => (
+            <JournalCard
+              key={journal.id}
+              journal={journal}
+              collaborators={collaboratorsByJournal.get(journal.id) ?? []}
+              deleteAction={deleteJournalAction}
+              recentPhotos={recentPhotosByJournal.get(journal.id) ?? []}
+            />
+          ))
+        )}
+
+        {totalPages > 1 ? (
+          <section className="flex items-center justify-between gap-3 border-t border-dashed pt-3">
+            <p className="text-muted-foreground text-sm">
+              Page {safePage} of {totalPages}
+            </p>
+            <div className="flex items-center gap-2">
+              {safePage > 1 ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link href={`/dashboard?page=${safePage - 1}`}>Previous</Link>
+                </Button>
+              ) : (
+                <Button type="button" variant="outline" size="sm" disabled>
+                  Previous
+                </Button>
+              )}
+              {safePage < totalPages ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link href={`/dashboard?page=${safePage + 1}`}>Next</Link>
+                </Button>
+              ) : (
+                <Button type="button" variant="outline" size="sm" disabled>
+                  Next
+                </Button>
+              )}
+            </div>
+          </section>
+        ) : null}
+      </main>
     </>
   )
 }

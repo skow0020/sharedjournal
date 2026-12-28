@@ -14,10 +14,12 @@ export default async function SupportPage() {
   return (
     <PageFlairShell mainClassName="min-h-[100svh]" contentClassName="max-w-3xl space-y-6">
       <section className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Buy me coffee or beer</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          <span className="sketch-underline">Buy me coffee or beer</span>
+        </h1>
         <p className="text-muted-foreground text-sm">
-          SharedJournal is free to use. If it has helped you, a
-          contribution helps cover hosting, storage, and ongoing development.
+          SharedJournal is free to use. If it has helped you, a contribution helps cover hosting,
+          storage, and ongoing development.
         </p>
       </section>
 

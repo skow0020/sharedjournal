@@ -118,7 +118,7 @@ export function JournalSlideshow({ photos, trigger }: JournalSlideshowProps) {
 
               {/* Top bar */}
               <div className="absolute left-0 right-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/60 to-transparent px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
-                <span className="text-sm font-medium text-white/80 tabular-nums">
+                <span className="ticket-stub">
                   {currentIndex + 1} / {total}
                 </span>
                 <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export function JournalSlideshow({ photos, trigger }: JournalSlideshowProps) {
                     size="icon"
                     aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
                     onClick={() => setIsPlaying((p) => !p)}
-                    className="size-11 border-0 bg-black/60 text-white hover:bg-white/20 hover:text-white sm:size-9"
+                    className="size-11 border-0 bg-black/60 text-white hover:bg-white/20 hover:text-white focus-visible:outline-white sm:size-9"
                   >
                     {isPlaying ? (
                       <PauseIcon className="h-5 w-5 sm:h-4 sm:w-4" />
@@ -142,7 +142,7 @@ export function JournalSlideshow({ photos, trigger }: JournalSlideshowProps) {
                       variant="outline"
                       size="icon"
                       aria-label="Close slideshow"
-                      className="size-11 border-0 bg-black/60 text-white hover:bg-white/20 hover:text-white sm:size-9"
+                      className="size-11 border-0 bg-black/60 text-white hover:bg-white/20 hover:text-white focus-visible:outline-white sm:size-9"
                     >
                       <XIcon className="h-5 w-5 sm:h-4 sm:w-4" />
                     </Button>
@@ -159,7 +159,7 @@ export function JournalSlideshow({ photos, trigger }: JournalSlideshowProps) {
                     size="sm"
                     aria-label="Previous photo"
                     onClick={handlePrev}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-transparent text-white hover:bg-white/20 hover:text-white"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-black/40 text-white hover:bg-black/70 hover:text-white focus-visible:outline-white"
                   >
                     <ChevronLeftIcon className="h-8 w-8" />
                   </Button>
@@ -169,7 +169,7 @@ export function JournalSlideshow({ photos, trigger }: JournalSlideshowProps) {
                     size="sm"
                     aria-label="Next photo"
                     onClick={handleNext}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 border-0 bg-transparent text-white hover:bg-white/20 hover:text-white"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 border-0 bg-black/40 text-white hover:bg-black/70 hover:text-white focus-visible:outline-white"
                   >
                     <ChevronRightIcon className="h-8 w-8" />
                   </Button>

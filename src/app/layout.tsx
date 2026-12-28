@@ -1,21 +1,43 @@
 import type { Metadata } from 'next'
 import { ClerkProvider, GoogleOneTap } from '@clerk/nextjs'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Caveat, Fraunces, Nunito_Sans } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { AuthHeader } from '@/components/auth-header'
 import { ThemeProvider } from '@/components/theme-provider'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const bodyFont = Nunito_Sans({
+  variable: '--font-body',
   subsets: ['latin'],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const headingFont = Fraunces({
+  variable: '--font-display',
   subsets: ['latin'],
 })
+
+const handFont = Caveat({
+  variable: '--font-script',
+  subsets: ['latin'],
+})
+
+const clerkAppearance = {
+  variables: {
+    colorPrimary: 'var(--primary)',
+    colorPrimaryForeground: 'var(--primary-foreground)',
+    colorBackground: 'var(--card)',
+    colorForeground: 'var(--foreground)',
+    colorMutedForeground: 'var(--muted-foreground)',
+    colorInput: 'var(--card)',
+    colorInputForeground: 'var(--foreground)',
+    colorNeutral: 'var(--foreground)',
+    colorDanger: 'var(--destructive)',
+    colorRing: 'var(--ring)',
+    fontFamily: 'var(--font-body)',
+    borderRadius: 'var(--radius)',
+  },
+}
 
 export const metadata: Metadata = {
   title: 'SharedJournal',
@@ -32,12 +54,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <ClerkProvider afterSignOutUrl="/auth/sign-out">
-      <html lang="en" suppressHydrationWarning>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-          suppressHydrationWarning
-        >
+    <ClerkProvider afterSignOutUrl="/auth/sign-out" appearance={clerkAppearance}>
+      <html
+        lang="en"
+        className={`${bodyFont.variable} ${headingFont.variable} ${handFont.variable}`}
+        suppressHydrationWarning
+      >
+        <body className="antialiased" suppressHydrationWarning>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
